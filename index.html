@@ -4,15 +4,15 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Nick Waggoner</title>
-	<!-- Use the stylesheet made from css/input.css. script.js also sets the starting theme. -->
+	<!-- Tailwind builds output.css from css/input.css. -->
 	<script src="./script.js"></script>
 	<link rel="stylesheet" href="./css/output.css">
 
 </head>
 <body id="home" class="bg-earth text-paper">
-	<!-- Top bar: name, optional section links, theme button, and social links. -->
+	<!-- Top bar: name and social links. -->
 	<nav class="absolute inset-x-0 top-0 z-20 flex h-16 items-center justify-between gap-4 px-4
-				text-xl font-bold hover:backdrop-blur-sm text-shadow-md/40">
+				text-xl font-bold bg-linear-to-b from-black/65 to-transparent text-shadow-md/40">
 		<a href="#home" class="animated-underline shrink-0 text-slate-50 visible max-[300px]:hidden">Nick Waggoner</a>
 			<!-- Header controls: change the GitHub and LinkedIn addresses in their href values. -->
 			<div class="flex shrink-0 items-center gap-3 drop-shadow-md/50">
@@ -47,45 +47,25 @@
 
 	<main class="relative min-h-screen">
 	
-	<!-- Hero: the first screen visitors see. Edit the rotating phrases in script.js. -->
-	<section class="relative grid min-h-svh md:grid-cols-[2fr_3fr]">
-		<div class="z-10 col-start-1 row-start-1 self-center justify-self-center
-				px-6 text-center
-				md:col-start-2
-				md:justify-self-stretch
-				md:px-0 md:text-left"
-			>
-			<h2 class="relative z-10 text-4xl md:text-5xl font-bold leading-tight md:pr-8
-					has-[+div_button:not([hidden])]:cursor-pointer
-					text-shadow-lg/90
-					text-slate-50"
-				>
-				Helping people build better code by focusing on the fun
-			</h2>
-
-			<!-- On phones, these controls sit over the bottom of the photo and stay put while the heading types. -->
-			<div class="mt-6 flex flex-col items-center gap-3 md:mt-12 md:items-end md:pr-12">
-				<a href="./docs/Resume-Template.pdf?v=b685eaf2d375" target="_blank" rel="noopener noreferrer" 
-					class="px-4 py-2 inline-flex w-38 md:w-44 md:py-3 items-center justify-center rounded-sm
-						motion-safe:transition motion-safe:duration-200
-						motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105
-						bg-white text-zinc-900">
+	<!-- Hero: keep the headline and its links together over the road. -->
+	<section class="relative grid min-h-svh md:grid-cols-[1fr_1fr]">
+		<div class="relative z-10 self-center px-6 py-24 text-center md:col-start-2 md:pl-0 md:text-left">
+			<p class="mb-4 text-sm font-bold uppercase tracking-widest text-gold">Software dev / Data architect</p>
+			<h1 class="font-display text-[clamp(3.5rem,7vw,8rem)] font-bold uppercase leading-[0.95]">
+				I build things<br>that move.
+			</h1>
+			<!-- Replace the sample PDF in docs with the resume you want to share. -->
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">
+				<a href="./docs/Resume-Template.pdf" target="_blank" rel="noopener noreferrer"
+					class="outline-action inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-3 font-bold text-charcoal hover:bg-paper focus-visible:outline-paper">
 					View Resume
-					<!-- https://heroicons.com/micro arrow-top-right-on-square svg paths -->
-					<span class="mx-1">
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
 							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
 							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
 						</svg>
-					</span>
 				</a>
-				<a href="#about"
-					class="group inline-flex items-center gap-1 rounded-sm
-							py-2 font-semibold text-slate-50 text-shadow-lg/50
-							focus-visible:outline-2 focus-visible:outline-offset-4
-							max-md:absolute max-md:bottom-8 max-md:left-1/2 max-md:-translate-x-1/2 max-md:whitespace-nowrap
-							">
-					Learn more about Nick
+				<a href="#about" class="group outline-action inline-flex items-center gap-2 py-3 font-semibold">
+					Learn more about me
 					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
 						viewBox="0 0 16 16" fill="currentColor"
 						class="drop-shadow-black size-6 shrink-0 motion-safe:transition-transform -mx-1
@@ -98,70 +78,56 @@
 			</div>
 		</div>
 
-		<div class="absolute inset-0 z-0 drop-shadow-black">
-			<!-- Portrait: src points to the photo. The mask below gives it the pebble shape on wider screens. -->
+		<!-- Keep the handlebars in view when the screen gets narrow. -->
+		<div class="absolute inset-0">
 			<img
 				src="./images/bike_left.JPG"
 				alt="A motorcycle parked on a desert road"
 				class="block h-full w-full
 						object-cover object-[35%_center] md:object-left mask-b-from-90%"
 			>
-			<div aria-hidden="true"
-     			class="pointer-events-none absolute inset-0
-						bg-[radial-gradient(ellipse_at_100%_50%,rgba(0,0,0,1.0)_0%,transparent_80%)]"
-						>
-			</div>
-
+			<div aria-hidden="true" class="absolute inset-0 bg-black/55 md:bg-transparent md:bg-linear-to-r md:from-transparent md:via-black/60 md:to-black/80"></div>
 		</div>
 	</section>
 
-	<!-- About: a short intro and a downloadable sample resume. Edit the template text in docs. -->
-	<section id="about" class="
-		mx-auto grid items-center gap-6 pt-10 pb-4
-		max-w-5xl
-		px-6 md:gap-10 max-lg:mx-20 
-		md:grid-cols-2
-	">
+	<!-- About: pair a personal story with a portrait and film. -->
+	<section id="about" class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2 md:gap-12 md:py-24">
 		<div>
-			<h2 class="text-3xl font-semibold">Hi, I'm Nick Waggoner.</h2>
-			<p class="text-2xl max-w-prose leading-relaxed">I help people explore practical code experiments so they can build better code by focusing on the fun (and adventure)</p>
+			<h2 class="font-display text-5xl font-bold uppercase">Hi, I'm Nick Waggoner.</h2>
+			<p class="mt-5 text-lg leading-relaxed">I'm a Colorado native currently residing in Colorado Springs supporting data models for healthcare applications. On the side, I also make small games and share coding experiments on Code Loop Lab.</p>
+			<p class="mt-4 text-lg leading-relaxed">I owned a 2009 Honda Rebel for several years, giddily getting my license the moment I turned 18. These photos are all from the same afternoon in western Colorado, just before sunset.</p>
 			<iframe 
-				class="block aspect-video min-h-50 w-full rounded-2xl my-4"
+				class="block aspect-video min-h-50 w-full rounded-lg mt-8"
 				src="https://www.youtube-nocookie.com/embed/fQ35kE7MTe0?si=gq2Z1NVS0yQsVOyJ"
-				title="YouTube video player"
-				frameborder="0" allow="accelerometer;
+				title="Freedom, a motorcycle short film by Nick Waggoner"
+				allow="accelerometer;
 				autoplay; clipboard-write;
 				encrypted-media; gyroscope;
 				picture-in-picture; web-share"
 				referrerpolicy="strict-origin-when-cross-origin"
 				allowfullscreen>
 			</iframe>
-			<p class="-my-2 text-xs">A motorcycle short film by Nick</p>
+			<a class="animated-underline mt-2 inline-block text-sm text-gold" href="https://www.youtube.com/watch?v=fQ35kE7MTe0">Watch my short film "Freedom" on YouTube</a>
 		</div>
-		<!-- Featured video: change the watch link, thumbnail, title, and run time together. -->
-		<img src="./images/body_shot.JPG"
-			class="my-4 w-full drop-shadow-lg/30"
-		>
-		
+		<img src="./images/body_shot.JPG" alt="Nick in a helmet on his Honda Rebel" loading="lazy" class="w-full">
 	</section>
 
-	<!-- Projects: copy one article to add a project. Change its media, description, and play link. -->
-	<section id="projects" class="mx-auto max-w-5xl px-6 py-12">
-		<h2 class="text-2xl font-display font-semibold">Projects</h2>
+	<!-- Let the photo stretch past the text columns. -->
+	<img src="./images/bike_with_helmet.JPG" alt="Sunlight between the tank and helmet" loading="lazy"
+		class="block h-[clamp(15rem,34vw,30rem)] w-full object-cover object-[58%_48%]">
 
-		<div class="mt-6 grid gap-10 md:gap-14">
-			<article class="project-row">
-				<picture class="project-media block">
-					<img src="./images/polygon-drifter.png"
-						class="rounded-lg drop-shadow-md/50"
-						alt="Polygon Drifter gameplay showing the drift track and obstacles"
-						loading="lazy" decoding="async" class="block aspect-video w-full object-cover">
-				</picture>
+	<!-- The outer section paints the full width. The inner div lines up with About. -->
+	<section id="projects" class="bg-paper text-earth">
+		<div class="mx-auto max-w-5xl px-6 py-16 md:py-24">
+			<h2 class="font-display text-6xl font-bold uppercase">Selected work</h2>
+			<!-- Copy an article and replace its preview, link, title and story. -->
+			<article class="project-row mt-10 border-t border-earth/20 pt-10">
+				<img src="./images/polygon-drifter.png" class="project-media block aspect-video w-full rounded-lg object-cover"
+					alt="A triangular kart leaves a curved trail between obstacles" loading="lazy">
 				<a href="https://nswagg.itch.io/polygon-drifter" target="_blank" rel="noopener noreferrer"
-				<a href="https://nswagg.itch.io/polygon-drifter" target="_blank" rel="noopener noreferrer"
-					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block p-5 lg:p-8">
-					<h3 class="text-xl font-semibold">Polygon Drifter</h3>
-					<p class="mt-2">I gave myself about a week to turn a go-kart handling experiment into a playable game. I tuned the drift and speed so the kart still felt controllable as the score climbed.</p>
+					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block">
+					<h3 class="font-display text-4xl font-bold uppercase">Polygon Drifter</h3>
+					<p class="mt-3 text-lg leading-relaxed">I gave myself about a week to turn a go-kart handling experiment into a playable game. I tuned the drift and speed so the kart still felt controllable as the score climbed.</p>
 					<span class="animated-underline mt-4 inline-flex items-center gap-1 font-semibold">
 						Play on itch.io
 						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
@@ -171,24 +137,23 @@
 					</span>
 				</a>
 			</article>
-			<article class="project-row">
-				<div class="project-media">
+			<article class="project-row mt-10 border-t border-earth/20 pt-10">
+				<!-- The existing script plays the clip unless the visitor prefers less motion. -->
+				<div class="project-media mx-auto w-full max-w-sm">
 					<video data-gameplay-preview muted loop playsinline controls preload="none"
-						poster="./images/rock-paper-planes-poster.jpg"
-						width="640" height="360" aria-label="Rock Paper Planes gameplay preview"
-						class="drop-shadow-md/50 rounded-lg block aspect-video w-full object-cover motion-reduce:hidden">
-						<source src="./videos/rock-paper-planes-highlight.mp4" type="video/mp4">
+						poster="./images/swarm.jpg" width="960" height="960" aria-label="Particle swarm simulation"
+						class="block w-full rounded-lg motion-reduce:hidden">
+						<source src="./videos/swarm.mp4" type="video/mp4">
 					</video>
-					<img src="./images/rock-paper-planes-poster.jpg" width="640" height="360"
-						alt="Gameplay from Rock Paper Planes showing swarms of paper planes"
-						class="hidden aspect-video w-full object-cover motion-reduce:block">
+					<img src="./images/swarm.jpg" width="960" height="960" alt="Still from the particle swarm simulation"
+						class="hidden w-full rounded-lg motion-reduce:block">
 				</div>
-				<a href="https://nswagg.itch.io/rock-paper-planes" target="_blank" rel="noopener noreferrer"
-					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block p-5 lg:p-8">
-					<h3 class="text-xl font-semibold">Rock Paper Planes</h3>
-					<p class="mt-2">A resurrected Wingnuts 2: Raina's Revenge-inspired vampires-like shmup.</p>
+				<a href="https://github.com/nswagg/psoMT" target="_blank" rel="noopener noreferrer"
+					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block">
+					<h3 class="font-display text-4xl font-bold uppercase">Particle swarms</h3>
+					<p class="mt-3 text-lg leading-relaxed">What happens when the target moves? For a college project, I adapted Axel Thevenot's particle swarm simulation to see how the swarm responded as targets moved and were "eaten" by the swarm.</p>
 					<span class="animated-underline mt-4 inline-flex items-center gap-1 font-semibold">
-						Play on itch.io
+						Explore on GitHub
 						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
 							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
 							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
@@ -202,20 +167,24 @@
 	</main>
 
 	<!-- Footer: update your profile links here too when you customize the top bar. -->
-	<footer class="mx-auto max-w-5xl px-6 pt-4 pb-10">
-		<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-slate-200 pt-6 dark:border-zinc-700">
-			<p class="font-semibold">Nick Waggoner</p>
-			<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-				<a class="animated-underline" href="https://github.com/nswagg">GitHub</a>
-				<a class="animated-underline" href="https://www.linkedin.com/in/nswagg/">LinkedIn</a>
-				<a target="_blank" rel="noopener noreferrer" class="animated-underline" href="https://www.youtube.com/channel/UC4-SL__yhPLq7cpC9aBPwgg">Code Loop Lab
-					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 inline-flex">
-						<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
-						<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
-					</svg>
-				</a>
-				<a class="animated-underline" href="#home">Back to top <span aria-hidden="true">↑</span></a>
-			</nav>
+	<footer class="relative bg-charcoal">
+		<img src="./images/bike_close.JPG" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-35">
+		<div class="relative mx-auto max-w-5xl px-6 py-16 md:py-24">
+			<h2 class="mb-10 font-display text-6xl font-bold uppercase">Let's connect.</h2>
+			<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-paper/40 pt-6">
+				<p class="font-semibold">Nick Waggoner</p>
+				<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+					<a class="animated-underline" href="https://github.com/nswagg">GitHub</a>
+					<a class="animated-underline" href="https://www.linkedin.com/in/nswagg/">LinkedIn</a>
+					<a target="_blank" rel="noopener noreferrer" class="animated-underline" href="https://www.youtube.com/channel/UC4-SL__yhPLq7cpC9aBPwgg">Code Loop Lab
+						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 inline-flex">
+							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
+							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
+						</svg>
+					</a>
+					<a class="animated-underline" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+				</nav>
+			</div>
 		</div>
 	</footer>
 </body>

@@ -1,8 +1,23 @@
 /* Tailwind turns this file into output.css, which the browser loads. */
 @import "tailwindcss";
 
-/* Apply classes that start with dark: when the theme button sets dark mode. */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* Load the heading font locally so the page also works offline. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Change these values once to restyle the whole template. */
+@theme {
+  --color-earth: #261c15;
+  --color-paper: #f7efe4;
+  --color-rust: #b34b22;
+  --color-gold: #e9a85b;
+  --color-charcoal: #171411;
+  --font-display: "Barlow Condensed", sans-serif;
+}
 
 /* Link underline: grow from zero width when the link is hovered or focused. */
 .animated-underline {
@@ -18,9 +33,7 @@
 .animated-underline:hover,
 .animated-underline:focus-visible,
 .project-link:hover .animated-underline,
-.project-link:focus-visible .animated-underline,
-.episode-card:hover .animated-underline,
-.episode-card:focus-visible .animated-underline {
+.project-link:focus-visible .animated-underline {
   background-size: 100% 2px;
 }
 
@@ -29,79 +42,6 @@
   background-position: right bottom;
 }
 
-/* Typewriter cursor: a small line after the last letter. script.js pauses the blink. */
-#typewriter::after {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: 0.85em;
-  margin-inline-start: 0.08em;
-  background: currentColor;
-  vertical-align: -0.05em;
-  animation: cursor-blink 1s steps(1, end) infinite;
-}
-
-@keyframes cursor-blink {
-  50% { opacity: 0; }
-}
-
-#typewriter[data-paused="true"]::after {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #typewriter::after {
-    display: none;
-  }
-}
-
-/* Match browser controls, such as scrollbars, to the page colors. */
-/* :root {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    & body { background: var(--color-slate-900); color: var(--color-slate-50); }
-    & nav { background: color-mix(in srgb, var(--color-slate-900) 80%, transparent); }
-  }
-} */
-
-/* Theme button: this small window shows one icon at a time. */
-.theme-toggle:not([hidden]) {
-  display: grid;
-  place-items: center;
-  flex: none;
-  inline-size: 32px;
-  block-size: 32px;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.theme-window {
-  display: block;
-  inline-size: 1.5rem;
-  block-size: 1.5rem;
-  overflow: hidden;
-}
-
-.theme-icons {
-  display: grid;
-  font-size: 1.25rem;
-  line-height: 1.5rem;
-}
-
-.theme-toggle[data-mode="dark"] .theme-icons { transform: translateY(-1.5rem); }
-.theme-toggle[data-mode="light"] .theme-icons { transform: translateY(-3rem); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .theme-icons { transition: transform 180ms ease-out; }
-}
 /* Projects stack on small screens. On wider screens the media gets more room and switches sides. */
 .project-row {
   display: grid;
@@ -109,25 +49,9 @@
   gap: 1rem;
 }
 
-/* Uneven corners echo the portrait shape. The shadow sits under the media. */
-/* .project-row .project-media,
-.episode-card .project-media {
-  overflow: hidden;
-  border-radius: 12% 4% 16% 5% / 14% 7% 21% 8%;
-  box-shadow: 0 8px 24px #11182726;
-}
-
-.project-row:nth-of-type(even) .project-media {
-  border-radius: 5% 14% 4% 18% / 8% 14% 7% 22%;
-}
-
-[data-theme="dark"] .project-row .project-media,
-[data-theme="dark"] .episode-card .project-media {
-  box-shadow: 0 8px 24px #0006;
-} */
-
 @media (width >= 48rem) {
   .project-row {
+    gap: 3rem;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
@@ -160,16 +84,4 @@
   .animated-underline {
     transition: none;
   }
-}
-
-@theme {
-  --color-earth: #261c15;
-  --color-paper: #f7efe4;
-  --color-rust: #b34b22;
-  --color-gold: #e9a85b;
-  --color-charcoal: #171411;
-}
-
-@theme {
-  --font-display: "Barlow Condensed", sans-serif;
 }
