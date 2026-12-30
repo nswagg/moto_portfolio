@@ -1,68 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="motion-safe:scroll-smooth">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Nick Waggoner</title>
-	<!-- Use the stylesheet made from css/input.css. script.js also sets the starting theme. -->
+	<!-- Tailwind builds output.css from css/input.css. -->
 	<script src="./script.js"></script>
 	<link rel="stylesheet" href="./css/output.css">
 
 </head>
-<body id="home" class="bg-white text-slate-900 dark:bg-zinc-900 dark:text-slate-50">
-	<!-- Top bar: name, optional section links, theme button, and social links. -->
-	<nav class="fixed inset-x-0 top-0 z-20 flex h-16 items-center justify-between gap-4 px-4
-				bg-white/80 text-xl font-bold backdrop-blur-sm dark:bg-zinc-900/80">
-		<a href="#home" class="animated-underline shrink-0">Nick Waggoner</a>
-			<ul id="navbuttons" class="hidden items-center gap-4 md:flex lg:gap-10">
-				<!-- Section links go here. To show the examples below, remove the comment marks around the two list items. -->
-				<!-- <li>
-					<a href="#about" rel="noopener" class="animated-underline pointer-events-auto pl-2 pr-3 py-2">
-						About
-					</a>
-				</li> 
-				<li>
-					<a href="#projects" rel="noopener" class="animated-underline pointer-events-auto pl-2 pr-3 py-2">
-						Projects
-					</a>
-				</li> -->
-			</ul>
-
-
+<body id="home" class="bg-earth text-paper">
+	<!-- Top bar: name and social links. -->
+	<nav class="absolute inset-x-0 top-0 z-20 flex h-16 items-center justify-between gap-4 px-4
+				text-xl font-bold bg-linear-to-b from-black/65 to-transparent text-shadow-md/40">
+		<a href="#home" class="animated-underline shrink-0 text-slate-50 visible max-[300px]:hidden">Nick Waggoner</a>
 			<!-- Header controls: change the GitHub and LinkedIn addresses in their href values. -->
-			<div class="flex shrink-0 items-center gap-3">
-				<!-- Theme button: script.js shows one of these icons for System, Dark, or Light. -->
-				<button id="theme-toggle" class="theme-toggle dark:hover:text-white dark:hover:bg-zinc-900 outline-action focus-visible:outline-offset-8 motion-safe:transition motion-safe:duration-200 motion-safe:hover:scale-110" type="button" hidden>
-					<span class="theme-window" aria-hidden="true">
-						<span class="theme-icons">
-							<span> <!-- SVG computer-desktop https://heroicons.com/solid-->
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-									<path fill-rule="evenodd" d="M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3v.257c0 .597.237 1.17.659 1.591l.621.622a.75.75 0 0 1-.53 1.28h-9a.75.75 0 0 1-.53-1.28l.621-.622a2.25 2.25 0 0 0 .659-1.59V18h-3a3 3 0 0 1-3-3V5.25Zm1.5 0v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5Z" clip-rule="evenodd" />
-								</svg>
-							</span>
-							<span> <!-- SVG Moon https://heroicons.com/solid -->
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-									<path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 0 1 .162.819A8.97 8.97 0 0 0 9 6a9 9 0 0 0 9 9 8.97 8.97 0 0 0 3.463-.69.75.75 0 0 1 .981.98 10.503 10.503 0 0 1-9.694 6.46c-5.799 0-10.5-4.7-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 0 1 .818.162Z" clip-rule="evenodd" />
-								</svg>
-							</span>
-							<span> <!-- SVG Sun https://heroicons.com/solid -->
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-									<path d="M12 2.25a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-1.5 0V3a.75.75 0 0 1 .75-.75ZM7.5 12a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM18.894 6.166a.75.75 0 0 0-1.06-1.06l-1.591 1.59a.75.75 0 1 0 1.06 1.061l1.591-1.59ZM21.75 12a.75.75 0 0 1-.75.75h-2.25a.75.75 0 0 1 0-1.5H21a.75.75 0 0 1 .75.75ZM17.834 18.894a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 1 0-1.061 1.06l1.59 1.591ZM12 18a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-1.5 0v-2.25A.75.75 0 0 1 12 18ZM7.758 17.303a.75.75 0 0 0-1.061-1.06l-1.591 1.59a.75.75 0 0 0 1.06 1.061l1.591-1.59ZM6 12a.75.75 0 0 1-.75.75H3a.75.75 0 0 1 0-1.5h2.25A.75.75 0 0 1 6 12ZM6.697 7.757a.75.75 0 0 0 1.06-1.06l-1.59-1.591a.75.75 0 0 0-1.061 1.06l1.59 1.591Z" />
-								</svg>
-							</span>
-						</span>
-					</span>
-				</button>
+			<div class="flex shrink-0 items-center gap-3 drop-shadow-md/50">
 				<a href="https://github.com/nswagg"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="GitHub"
 					class="inline-flex items-center justify-center rounded-full
-							hover:bg-black outline-action focus-visible:outline-offset-8
 							motion-safe:transition motion-safe:duration-200
 							motion-safe:hover:scale-110">
 					<span aria-hidden="true"
-							class="size-8 bg-slate-900 dark:bg-slate-50 hover:bg-white"
+							class="size-8 bg-slate-50 hover:bg-white"
 							style="mask: url('./icons/github-original.svg') center / contain no-repeat;">
 					</span>
 				</a>
@@ -72,168 +34,100 @@
 					rel="noopener noreferrer"
 					aria-label="LinkedIn"
 					class="inline-flex items-center justify-center rounded-sm
-							hover:bg-slate-200 outline-action
 							motion-safe:transition motion-safe:duration-200
 							motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-110">
 					<span aria-hidden="true"
-						class="size-8 bg-slate-900 dark:bg-slate-50 hover:bg-blue-700"
+						class="size-8 bg-slate-50 hover:bg-blue-700"
 						style="mask: url('./icons/linkedin-plain.svg') center / contain no-repeat;">
 					</span>
 				</a>
 
 			</div>
 	</nav>
-	<main class="relative min-h-screen pt-20">
-	
-	<!-- Hero: the first screen visitors see. Edit the rotating phrases in script.js. -->
-	<section class="
-		relative mx-auto max-w-5xl
-		grid items-start
-		min-h-[calc(100svh-5rem)]
-		pt-10
 
-		md:items-start
-		md:px-6 md:py-16 md:gap-10
-		md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]
-	">
-		<div class="col-start-1 row-start-1 px-6 md:col-start-2 md:px-0 md:self-center">
-			<h2 class="relative z-10 grid text-4xl font-bold leading-tight md:px-0 md:text-5xl has-[+div_button:not([hidden])]:cursor-pointer">
-				<span id="typewriter-heading-copy" class="col-start-1 row-start-1 md:self-center">
-				<span id="typewriter-start">Helping</span> people <span id="typewriter" aria-hidden="true">build better code</span><span class="sr-only">build better code</span>
-				<span class="block">by focusing on the fun.</span>
-				</span>
-			</h2>
-			<!-- On phones, these controls sit over the bottom of the photo and stay put while the heading types. -->
-			<div class="max-md:absolute max-md:right-6 max-md:top-[calc(100svh-8.75rem)] max-md:z-10
-				max-md:flex max-md:items-center max-md:gap-3">
-				<a href="./docs/Resume-Template.pdf?v=b685eaf2d375" target="_blank" rel="noopener noreferrer" 
-					class="px-4 py-2 md:my-3 max-md:border inline-flex items-center justify-center rounded-sm
-					outline-action
-					motion-safe:transition motion-safe:duration-200
-					motion-safe:hover:-translate-y-0.5 motion-safe:hover:scale-105
-					border-slate-200 bg-slate-50 hover:border-slate-600
-					dark:border-zinc-700 dark:bg-zinc-800 dark:hover:border-zinc-500">
+	<main class="relative min-h-screen">
+	
+	<!-- Hero: keep the headline and its links together over the road. -->
+	<section class="relative grid min-h-svh md:grid-cols-[1fr_1fr]">
+		<div class="relative z-10 self-center px-6 py-24 text-center md:col-start-2 md:pl-0 md:text-left">
+			<p class="mb-4 text-sm font-bold uppercase tracking-widest text-gold">Software dev / Data architect</p>
+			<h1 class="font-display text-[clamp(3.5rem,7vw,8rem)] font-bold uppercase leading-[0.95]">
+				I build things<br>that move.
+			</h1>
+			<!-- Replace the sample PDF in docs with the resume you want to share. -->
+			<div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:justify-start">
+				<a href="./docs/Resume-Template.pdf" target="_blank" rel="noopener noreferrer"
+					class="outline-action inline-flex items-center gap-2 rounded-sm bg-gold px-5 py-3 font-bold text-charcoal hover:bg-paper focus-visible:outline-paper">
 					View Resume
-					<!-- https://heroicons.com/micro arrow-top-right-on-square svg paths -->
-					<span class="mx-1">
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
 							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
 							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
 						</svg>
-					</span>
 				</a>
-				<button id="typewriter-toggle" type="button" hidden aria-label="Pause animation"
-					class="group md:absolute md:right-6 md:bottom-16 md:z-10
-						size-11 shrink-0 cursor-pointer place-items-center rounded-full [&:not([hidden])]:inline-grid
-						border border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200
-						dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700
-						outline-action
-						motion-safe:transition motion-safe:duration-200 motion-safe:hover:scale-105">
-					<span aria-hidden="true"
-						class="h-3.5 w-2.5 border-x-[3px] border-current group-data-[paused=true]:hidden"></span>
-					<span aria-hidden="true"
-						class="hidden size-0 border-y-[7px] border-l-10 border-y-transparent border-l-current
-							group-data-[paused=true]:block"></span>
-				</button>
+				<a href="#about" class="group outline-action inline-flex items-center gap-2 py-3 font-semibold">
+					Learn more about me
+					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 16 16" fill="currentColor"
+						class="drop-shadow-black size-6 shrink-0 motion-safe:transition-transform -mx-1
+								motion-safe:duration-200 motion-safe:group-hover:translate-y-1
+								motion-safe:group-focus-visible:translate-y-1">
+						<path fill-rule="evenodd" clip-rule="evenodd"
+							d="M8 2a.75.75 0 0 1 .75.75v8.69l1.22-1.22a.75.75 0 1 1 1.06 1.06l-2.5 2.5a.75.75 0 0 1-1.06 0l-2.5-2.5a.75.75 0 1 1 1.06-1.06l1.22 1.22V2.75A.75.75 0 0 1 8 2Z" />
+					</svg>
+				</a>
 			</div>
 		</div>
 
-		<div class="
-			relative col-start-1 row-start-1 mt-36 h-[max(0px,calc(100svh-16.5rem))] md:mt-0 md:h-auto
-			self-start md:self-center
-			md:justify-self-end
-			md:w-full md:min-h-0
-			md:max-w-[min(24rem,50dvh)]
-			md:aspect-1592/2212
-			md:drop-shadow-lg
-			drop-shadow-black
-		">
-			<!-- Portrait: src points to the photo. The mask below gives it the pebble shape on wider screens. -->
+		<!-- Keep the handlebars in view when the screen gets narrow. -->
+		<div class="absolute inset-0">
 			<img
-				src="./images/nick_waggoner(1).jpeg"
-				alt="Nick Waggoner sitting on a rock with mountains behind him"
-				class="
-					absolute inset-0
-					block w-full h-full
-					object-cover object-[65%_bottom]
-					mask-t-from-90%
-					md:mask-[url(../images/pebble_mask.png)]
-					md:mask-contain md:mask-center
-					md:mask-no-repeat md:mask-alpha
-					md:object-[70%_center]
-				"
+				src="./images/bike_left.JPG"
+				alt="A motorcycle parked on a desert road"
+				class="block h-full w-full
+						object-cover object-[35%_center] md:object-left mask-b-from-90%"
 			>
+			<div aria-hidden="true" class="absolute inset-0 bg-black/55 md:bg-transparent md:bg-linear-to-r md:from-transparent md:via-black/60 md:to-black/80"></div>
 		</div>
 	</section>
 
-	<!-- About: a short intro and a downloadable sample resume. Edit the template text in docs. -->
-	<section id="about" class="
-		mx-auto grid items-center gap-6 pt-10 pb-4
-		max-w-5xl
-		px-6 md:gap-10 max-lg:mx-20 
-		md:grid-cols-2
-	">
+	<!-- About: pair a personal story with a portrait and film. -->
+	<section id="about" class="mx-auto grid max-w-5xl items-center gap-8 px-6 py-16 md:grid-cols-2 md:gap-12 md:py-24">
 		<div>
-			<h2 class="text-3xl font-semibold">Hi, I'm Nick Waggoner.</h2>
-			<p class="text-2xl max-w-prose leading-relaxed">I help people explore practical code experiments so they can build better code by focusing on the fun.</p>
-			
+			<h2 class="font-display text-5xl font-bold uppercase">Hi, I'm Nick Waggoner.</h2>
+			<p class="mt-5 text-lg leading-relaxed">I'm a Colorado native currently residing in Colorado Springs supporting data models for healthcare applications. On the side, I also make small games and share coding experiments on Code Loop Lab.</p>
+			<p class="mt-4 text-lg leading-relaxed">I owned a 2009 Honda Rebel for several years, giddily getting my license the moment I turned 18. These photos are all from the same afternoon in western Colorado, just before sunset.</p>
+			<iframe 
+				class="block aspect-video min-h-50 w-full rounded-lg mt-8"
+				src="https://www.youtube-nocookie.com/embed/fQ35kE7MTe0?si=gq2Z1NVS0yQsVOyJ"
+				title="Freedom, a motorcycle short film by Nick Waggoner"
+				allow="accelerometer;
+				autoplay; clipboard-write;
+				encrypted-media; gyroscope;
+				picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allowfullscreen>
+			</iframe>
+			<a class="animated-underline mt-2 inline-block text-sm text-gold" href="https://www.youtube.com/watch?v=fQ35kE7MTe0">Watch my short film "Freedom" on YouTube</a>
 		</div>
-		<!-- Featured video: change the watch link, thumbnail, title, and run time together. -->
-		<a href="https://www.youtube.com/watch?v=U3vLPEzXvpk"
-			target="_blank" rel="noopener noreferrer" 
-			class="episode-card focus-visible:outline-2 focus-visible:outline-offset-4 block w-full max-w-sm">
-			<div class="project-media relative">
-				<img
-					src="https://i.ytimg.com/vi/U3vLPEzXvpk/mqdefault.jpg"
-					alt=""
-					width="320" height="180"
-					loading="lazy"
-					class="aspect-video w-full object-cover"
-				>
-				<span class="absolute right-2 bottom-2 rounded bg-black/80 px-2 py-1
-							text-xs font-medium text-white">
-					6:38
-				</span>
-			</div>
-
-			<div class="pt-4">
-				<p class="text-sm text-slate-600 dark:text-zinc-300">
-					Latest from Code Loop Lab
-				</p>
-				<h3 class="mt-1 text-lg leading-snug font-semibold">
-					<span class="animated-underline box-decoration-clone">Give Me 6 Minutes, I'll Teach You How to Code
-						<span aria-hidden="true" class="inline-flex">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
-								<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
-								<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
-							</svg>
-						</span>
-					</span>
-				</h3>
-			</div>
-		</a>
+		<img src="./images/body_shot.JPG" alt="Nick in a helmet on his Honda Rebel" loading="lazy" class="w-full">
 	</section>
-	<!-- Projects: copy one article to add a project. Change its media, description, and play link. -->
-	<section id="projects" class="mx-auto max-w-5xl px-6 py-12">
-		<h2 class="text-2xl font-semibold">Projects</h2>
 
-		<div class="mt-6 grid gap-10 md:gap-14">
-			<article class="project-row">
-				<div class="project-media">
-					<video data-gameplay-preview muted loop playsinline controls preload="none"
-						poster="./images/rock-paper-planes-poster.jpg"
-						width="640" height="360" aria-label="Rock Paper Planes gameplay preview"
-						class="block aspect-video w-full object-cover motion-reduce:hidden">
-						<source src="./videos/rock-paper-planes-highlight.mp4" type="video/mp4">
-					</video>
-					<img src="./images/rock-paper-planes-poster.jpg" width="640" height="360"
-						alt="Gameplay from Rock Paper Planes showing swarms of paper planes"
-						class="hidden aspect-video w-full object-cover motion-reduce:block">
-				</div>
-				<a href="https://nswagg.itch.io/rock-paper-planes" target="_blank" rel="noopener noreferrer"
-					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block p-5 lg:p-8">
-					<h3 class="text-xl font-semibold">Rock Paper Planes</h3>
-					<p class="mt-2">Dodge, dash, and slice through swarms of paper planes.</p>
+	<!-- Let the photo stretch past the text columns. -->
+	<img src="./images/bike_with_helmet.JPG" alt="Sunlight between the tank and helmet" loading="lazy"
+		class="block h-[clamp(15rem,34vw,30rem)] w-full object-cover object-[58%_48%]">
+
+	<!-- The outer section paints the full width. The inner div lines up with About. -->
+	<section id="projects" class="bg-paper text-earth">
+		<div class="mx-auto max-w-5xl px-6 py-16 md:py-24">
+			<h2 class="font-display text-6xl font-bold uppercase">Selected work</h2>
+			<!-- Copy an article and replace its preview, link, title and story. -->
+			<article class="project-row mt-10 border-t border-earth/20 pt-10">
+				<img src="./images/polygon-drifter.png" class="project-media block aspect-video w-full rounded-lg object-cover"
+					alt="A triangular kart leaves a curved trail between obstacles" loading="lazy">
+				<a href="https://nswagg.itch.io/polygon-drifter" target="_blank" rel="noopener noreferrer"
+					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block">
+					<h3 class="font-display text-4xl font-bold uppercase">Polygon Drifter</h3>
+					<p class="mt-3 text-lg leading-relaxed">I gave myself about a week to turn a go-kart handling experiment into a playable game. I tuned the drift and speed so the kart still felt controllable as the score climbed.</p>
 					<span class="animated-underline mt-4 inline-flex items-center gap-1 font-semibold">
 						Play on itch.io
 						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
@@ -243,18 +137,23 @@
 					</span>
 				</a>
 			</article>
-			<article class="project-row">
-				<picture class="project-media block">
-					<img src="./images/polygon-drifter.png"
-						alt="Polygon Drifter gameplay showing the drift track and obstacles"
-						loading="lazy" decoding="async" class="block aspect-video w-full object-cover">
-				</picture>
-				<a href="https://nswagg.itch.io/polygon-drifter" target="_blank" rel="noopener noreferrer"
-					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block p-5 lg:p-8">
-					<h3 class="text-xl font-semibold">Polygon Drifter</h3>
-					<p class="mt-2">Hold longer drifts, hit boost pads, and avoid the walls to keep your combo going.</p>
+			<article class="project-row mt-10 border-t border-earth/20 pt-10">
+				<!-- The existing script plays the clip unless the visitor prefers less motion. -->
+				<div class="project-media mx-auto w-full max-w-sm">
+					<video data-gameplay-preview muted loop playsinline controls preload="none"
+						poster="./images/swarm.jpg" width="960" height="960" aria-label="Particle swarm simulation"
+						class="block w-full rounded-lg motion-reduce:hidden">
+						<source src="./videos/swarm.mp4" type="video/mp4">
+					</video>
+					<img src="./images/swarm.jpg" width="960" height="960" alt="Still from the particle swarm simulation"
+						class="hidden w-full rounded-lg motion-reduce:block">
+				</div>
+				<a href="https://github.com/nswagg/psoMT" target="_blank" rel="noopener noreferrer"
+					class="project-link focus-visible:outline-2 focus-visible:outline-offset-4 block">
+					<h3 class="font-display text-4xl font-bold uppercase">Particle swarms</h3>
+					<p class="mt-3 text-lg leading-relaxed">What happens when the target moves? For a college project, I adapted Axel Thevenot's particle swarm simulation to see how the swarm responded as targets moved and were "eaten" by the swarm.</p>
 					<span class="animated-underline mt-4 inline-flex items-center gap-1 font-semibold">
-						Play on itch.io
+						Explore on GitHub
 						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
 							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
 							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
@@ -268,20 +167,24 @@
 	</main>
 
 	<!-- Footer: update your profile links here too when you customize the top bar. -->
-	<footer class="mx-auto max-w-5xl px-6 pt-4 pb-10">
-		<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-slate-200 pt-6 dark:border-zinc-700">
-			<p class="font-semibold">Nick Waggoner</p>
-			<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-				<a class="animated-underline" href="https://github.com/nswagg">GitHub</a>
-				<a class="animated-underline" href="https://www.linkedin.com/in/nswagg/">LinkedIn</a>
-				<a target="_blank" rel="noopener noreferrer" class="animated-underline" href="https://www.youtube.com/channel/UC4-SL__yhPLq7cpC9aBPwgg">Code Loop Lab
-					<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 inline-flex">
-						<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
-						<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
-					</svg>
-				</a>
-				<a class="animated-underline" href="#home">Back to top <span aria-hidden="true">↑</span></a>
-			</nav>
+	<footer class="relative bg-charcoal">
+		<img src="./images/bike_close.JPG" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover opacity-35">
+		<div class="relative mx-auto max-w-5xl px-6 py-16 md:py-24">
+			<h2 class="mb-10 font-display text-6xl font-bold uppercase">Let's connect.</h2>
+			<div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-paper/40 pt-6">
+				<p class="font-semibold">Nick Waggoner</p>
+				<nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+					<a class="animated-underline" href="https://github.com/nswagg">GitHub</a>
+					<a class="animated-underline" href="https://www.linkedin.com/in/nswagg/">LinkedIn</a>
+					<a target="_blank" rel="noopener noreferrer" class="animated-underline" href="https://www.youtube.com/channel/UC4-SL__yhPLq7cpC9aBPwgg">Code Loop Lab
+						<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 inline-flex">
+							<path d="M6.22 8.72a.75.75 0 0 0 1.06 1.06l5.22-5.22v1.69a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5a.75.75 0 0 0 0 1.5h1.69L6.22 8.72Z" />
+							<path d="M3.5 6.75c0-.69.56-1.25 1.25-1.25H7A.75.75 0 0 0 7 4H4.75A2.75 2.75 0 0 0 2 6.75v4.5A2.75 2.75 0 0 0 4.75 14h4.5A2.75 2.75 0 0 0 12 11.25V9a.75.75 0 0 0-1.5 0v2.25c0 .69-.56 1.25-1.25 1.25h-4.5c-.69 0-1.25-.56-1.25-1.25v-4.5Z" />
+						</svg>
+					</a>
+					<a class="animated-underline" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+				</nav>
+			</div>
 		</div>
 	</footer>
 </body>
